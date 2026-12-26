@@ -14,3 +14,11 @@ jobs:
       - run: pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements.txt
       - run: python -m pytest -q
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t scopeguard:ci .
+      - name: Verify embedding model is cached
+        run: docker run --rm --network none -e HF_HUB_OFFLINE=1 scopeguard:ci python -c "from vector_store import encoder; encoder()"
