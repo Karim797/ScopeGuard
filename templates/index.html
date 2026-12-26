@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ScopeGuard AI • Project workspace</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <aside>
+      <div class="logo">
+        <svg width="34" height="39" viewBox="0 0 34 39">
+          <path fill="#ac9aff" d="M17 1 33 7V18Q32 31 17 38Q2 31 1 18V7Z" />
+          <path
+            d="M8 13 17 9 26 13 8 21 17 26 26 22"
+            fill="none"
+            stroke="#17152d"
+            stroke-width="3"
+          /></svg
+        >ScopeGuard <small>AI</small>
+      </div>
+      <label>WORKSPACE</label>
+      <nav></nav>
+      <div class="bottom">
+        <label>LOCAL INDEX</label>
+        <p id="count"></p>
+        <button class="lite" id="demo">＋ Load demo PDFs</button>
+        <p class="muted">
+          Generation sends evidence to your selected model. Conflict scans
+          process all indexed passages.
+        </p>
+      </div>
+    </aside>
+    <main>
+      <header>
+        <span id="crumb"></span>
+        <div class="row">
+          <small id="model">Checking settings…</small
+          ><button id="probe">Test connection</button>
+        </div>
+      </header>
+      <div id="notice" role="status" hidden></div>
+      <section id="chat">
+        <div class="hero">
+          <div class="star">✦</div>
+          <label>DOCUMENT ASSISTANT</label>
+          <h1>Ask about your <em>agreement.</em></h1>
+          <p>Trace answers to the original clause, page and file.</p>
+        </div>
+        <div id="messages"></div>
+        <form id="ask" class="card">
+          <textarea
+            id="query"
+            required
+            maxlength="3000"
+            placeholder="What did we agree to deliver?"
+            aria-label="Question"
+          ></textarea>
+          <div class="row">
+            <select id="mode" aria-label="Retrieval method">
+              <option value="hybrid">Hybrid search</option>
+              <option value="semantic">Semantic search</option>
+              <option value="keyword">BM25 keyword</option>
+            </select>
+            <button type="button" id="compare">Compare evidence</button
+            ><button class="quiet" type="button" id="reset">New chat</button
+            ><button class="primary">Ask ↗︎</button>
+          </div>
+        </form>
+        <div class="examples">
+          <button>How much does another payment gateway cost?</button
+          ><button>What happens when payment fails?</button
+          ><button>When is delivery due?</button>
+        </div>
+        <div id="comparison" aria-live="polite"></div>
+      </section>
+      <section id="scope" hidden>
+        <label>CHANGE REVIEW</label>
+        <h2>Scope analyzer</h2>
+        <p>Paste a client message. Each change gets its own evidence search.</p>
+        <div class="card">
+          <textarea
+            id="client"
+            aria-label="Client request"
+            maxlength="3000"
+            rows="5"
+            placeholder="Paste a client email…"
+          ></textarea>
+          <div class="row">
+            <button id="example">Try example</button
+            ><button class="primary" id="analyze">Analyze request ↗︎</button>
+          </div>
+        </div>
+        <div id="analysis"></div>
+        <div id="reply" hidden>
+          <h3>Client response</h3>
+          <select id="tone" aria-label="Email tone">
+            <option>Professional</option>
+            <option>Formal</option>
+            <option>Friendly</option>
+            <option>Assertive</option>
+          </select>
+          <button id="email">Draft email</button><button id="copy">Copy</button
+          ><textarea
+            class="card"
+            id="draft"
+            rows="12"
+            aria-label="Editable draft"
+          ></textarea>
+        </div>
+      </section>
+      <section id="conflicts" hidden>
+        <label>DOCUMENT REVIEW</label>
+        <h2>Conflict detector</h2>
+        <p>
+          Compare deadlines, pricing and obligations across files. Verify
+          flagged terms before making decisions.
+        </p>
+        <button class="primary" id="scan">Compare documents ↗︎</button>
+        <div id="pairs"></div>
+      </section>
+      <section id="files" hidden>
+        <label>LOCAL STORAGE</label>
+        <h2>Knowledge base</h2>
+        <p>
+          Use selectable-text PDFs from a single project. All indexed files
+          share one workspace.
+        </p>
+        <div class="card drop">
+          <input
+            id="pdf"
+            type="file"
+            multiple
+            accept=".pdf"
+            aria-label="Select PDFs"
+          />
+          <p>Up to 20 MB per batch • 100 pages per file</p>
+          <button id="upload" class="primary">Index selected files</button>
+        </div>
+        <div id="documents"></div>
+        <button id="clear">Clear knowledge base</button>
+      </section>
+      <section id="eval" hidden>
+        <label>RETRIEVAL LAB</label>
+        <h2>Evaluation</h2>
+        <p>
+          Compare search methods on 22 labeled questions using only the four
+          NovaMart PDFs. The optional classification test uses the selected
+          model for eight requests.
+        </p>
+        <div class="row">
+          <button class="primary" id="run">Compare retrieval</button
+          ><button id="live">Test classification</button
+          ><button id="export" hidden>Save JSON ↓</button>
+        </div>
+        <div id="results"></div>
+      </section>
+    </main>
+    <script src="/static/script.js"></script>
+  </body>
+</html>

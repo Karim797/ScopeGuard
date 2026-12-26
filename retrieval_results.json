@@ -1,0 +1,422 @@
+[
+  {
+    "mode": "keyword",
+    "hit": 1.0,
+    "mrr": 0.9015151515151515,
+    "ms": 0.07636363636363636,
+    "tests": [
+      {
+        "question": "What is the total project cost?",
+        "evidence": "50,000 EGP",
+        "rank": 1,
+        "ms": 0.19
+      },
+      {
+        "question": "When is the final installment payable?",
+        "evidence": "30% at handover",
+        "rank": 1,
+        "ms": 0.08
+      },
+      {
+        "question": "Who supplies product photos?",
+        "evidence": "approved photographs",
+        "rank": 1,
+        "ms": 0.05
+      },
+      {
+        "question": "How many working days does the proposal allow?",
+        "evidence": "30 working days",
+        "rank": 1,
+        "ms": 0.07
+      },
+      {
+        "question": "What is the contractual delivery deadline?",
+        "evidence": "45 working days",
+        "rank": 2,
+        "ms": 0.06
+      },
+      {
+        "question": "How long is post-launch support in the proposal?",
+        "evidence": "60 days",
+        "rank": 1,
+        "ms": 0.07
+      },
+      {
+        "question": "Contract maintenance period",
+        "evidence": "30 days from production",
+        "rank": 1,
+        "ms": 0.03
+      },
+      {
+        "question": "How many design revisions are included?",
+        "evidence": "Two design revisions",
+        "rank": 1,
+        "ms": 0.06
+      },
+      {
+        "question": "How much does another round of feedback cost?",
+        "evidence": "1,500 EGP",
+        "rank": 1,
+        "ms": 0.07
+      },
+      {
+        "question": "WhatsApp chatbot price",
+        "evidence": "9,000 EGP",
+        "rank": 2,
+        "ms": 0.03
+      },
+      {
+        "question": "Cost of another payment provider",
+        "evidence": "3,000 EGP",
+        "rank": 1,
+        "ms": 0.05
+      },
+      {
+        "question": "Can we build a native mobile application?",
+        "evidence": "native mobile application",
+        "rank": 1,
+        "ms": 0.13
+      },
+      {
+        "question": "Who has permission to update fulfillment?",
+        "evidence": "Store managers",
+        "rank": 1,
+        "ms": 0.06
+      },
+      {
+        "question": "Does the catalog offer category filters?",
+        "evidence": "category filters",
+        "rank": 1,
+        "ms": 0.24
+      },
+      {
+        "question": "What happens when payment fails?",
+        "evidence": "Failed payments",
+        "rank": 3,
+        "ms": 0.05
+      },
+      {
+        "question": "Do customers need an account to browse?",
+        "evidence": "before signing in",
+        "rank": 1,
+        "ms": 0.06
+      },
+      {
+        "question": "Which checkout options are included?",
+        "evidence": "Cash on delivery",
+        "rank": 1,
+        "ms": 0.05
+      },
+      {
+        "question": "What if inventory runs out?",
+        "evidence": "out-of-stock",
+        "rank": 2,
+        "ms": 0.04
+      },
+      {
+        "question": "What tests are needed for an extra gateway?",
+        "evidence": "retry test",
+        "rank": 1,
+        "ms": 0.07
+      },
+      {
+        "question": "Does the dashboard support forecasts?",
+        "evidence": "sales forecasting",
+        "rank": 1,
+        "ms": 0.05
+      },
+      {
+        "question": "Where do we report defects?",
+        "evidence": "support inbox",
+        "rank": 1,
+        "ms": 0.12
+      },
+      {
+        "question": "Who pays platform usage fees?",
+        "evidence": "Platform usage fees",
+        "rank": 1,
+        "ms": 0.05
+      }
+    ]
+  },
+  {
+    "mode": "semantic",
+    "hit": 1.0,
+    "mrr": 0.8257575757575758,
+    "ms": 12.035454545454543,
+    "tests": [
+      {
+        "question": "What is the total project cost?",
+        "evidence": "50,000 EGP",
+        "rank": 1,
+        "ms": 20.62
+      },
+      {
+        "question": "When is the final installment payable?",
+        "evidence": "30% at handover",
+        "rank": 4,
+        "ms": 15.3
+      },
+      {
+        "question": "Who supplies product photos?",
+        "evidence": "approved photographs",
+        "rank": 1,
+        "ms": 15.2
+      },
+      {
+        "question": "How many working days does the proposal allow?",
+        "evidence": "30 working days",
+        "rank": 3,
+        "ms": 15.1
+      },
+      {
+        "question": "What is the contractual delivery deadline?",
+        "evidence": "45 working days",
+        "rank": 1,
+        "ms": 12.67
+      },
+      {
+        "question": "How long is post-launch support in the proposal?",
+        "evidence": "60 days",
+        "rank": 1,
+        "ms": 14.47
+      },
+      {
+        "question": "Contract maintenance period",
+        "evidence": "30 days from production",
+        "rank": 1,
+        "ms": 10.99
+      },
+      {
+        "question": "How many design revisions are included?",
+        "evidence": "Two design revisions",
+        "rank": 2,
+        "ms": 11.97
+      },
+      {
+        "question": "How much does another round of feedback cost?",
+        "evidence": "1,500 EGP",
+        "rank": 1,
+        "ms": 13.57
+      },
+      {
+        "question": "WhatsApp chatbot price",
+        "evidence": "9,000 EGP",
+        "rank": 1,
+        "ms": 12.13
+      },
+      {
+        "question": "Cost of another payment provider",
+        "evidence": "3,000 EGP",
+        "rank": 1,
+        "ms": 9.98
+      },
+      {
+        "question": "Can we build a native mobile application?",
+        "evidence": "native mobile application",
+        "rank": 1,
+        "ms": 10.67
+      },
+      {
+        "question": "Who has permission to update fulfillment?",
+        "evidence": "Store managers",
+        "rank": 1,
+        "ms": 10.45
+      },
+      {
+        "question": "Does the catalog offer category filters?",
+        "evidence": "category filters",
+        "rank": 1,
+        "ms": 10.58
+      },
+      {
+        "question": "What happens when payment fails?",
+        "evidence": "Failed payments",
+        "rank": 1,
+        "ms": 9.49
+      },
+      {
+        "question": "Do customers need an account to browse?",
+        "evidence": "before signing in",
+        "rank": 4,
+        "ms": 11.1
+      },
+      {
+        "question": "Which checkout options are included?",
+        "evidence": "Cash on delivery",
+        "rank": 1,
+        "ms": 10.52
+      },
+      {
+        "question": "What if inventory runs out?",
+        "evidence": "out-of-stock",
+        "rank": 2,
+        "ms": 10.36
+      },
+      {
+        "question": "What tests are needed for an extra gateway?",
+        "evidence": "retry test",
+        "rank": 1,
+        "ms": 10.09
+      },
+      {
+        "question": "Does the dashboard support forecasts?",
+        "evidence": "sales forecasting",
+        "rank": 1,
+        "ms": 10.15
+      },
+      {
+        "question": "Where do we report defects?",
+        "evidence": "support inbox",
+        "rank": 1,
+        "ms": 9.69
+      },
+      {
+        "question": "Who pays platform usage fees?",
+        "evidence": "Platform usage fees",
+        "rank": 3,
+        "ms": 9.68
+      }
+    ]
+  },
+  {
+    "mode": "hybrid",
+    "hit": 1.0,
+    "mrr": 0.9318181818181818,
+    "ms": 10.43590909090909,
+    "tests": [
+      {
+        "question": "What is the total project cost?",
+        "evidence": "50,000 EGP",
+        "rank": 1,
+        "ms": 9.77
+      },
+      {
+        "question": "When is the final installment payable?",
+        "evidence": "30% at handover",
+        "rank": 2,
+        "ms": 9.89
+      },
+      {
+        "question": "Who supplies product photos?",
+        "evidence": "approved photographs",
+        "rank": 1,
+        "ms": 10.1
+      },
+      {
+        "question": "How many working days does the proposal allow?",
+        "evidence": "30 working days",
+        "rank": 2,
+        "ms": 11.11
+      },
+      {
+        "question": "What is the contractual delivery deadline?",
+        "evidence": "45 working days",
+        "rank": 1,
+        "ms": 10.53
+      },
+      {
+        "question": "How long is post-launch support in the proposal?",
+        "evidence": "60 days",
+        "rank": 1,
+        "ms": 11.09
+      },
+      {
+        "question": "Contract maintenance period",
+        "evidence": "30 days from production",
+        "rank": 1,
+        "ms": 8.93
+      },
+      {
+        "question": "How many design revisions are included?",
+        "evidence": "Two design revisions",
+        "rank": 2,
+        "ms": 10.94
+      },
+      {
+        "question": "How much does another round of feedback cost?",
+        "evidence": "1,500 EGP",
+        "rank": 1,
+        "ms": 10.72
+      },
+      {
+        "question": "WhatsApp chatbot price",
+        "evidence": "9,000 EGP",
+        "rank": 1,
+        "ms": 9.21
+      },
+      {
+        "question": "Cost of another payment provider",
+        "evidence": "3,000 EGP",
+        "rank": 1,
+        "ms": 9.76
+      },
+      {
+        "question": "Can we build a native mobile application?",
+        "evidence": "native mobile application",
+        "rank": 1,
+        "ms": 10.01
+      },
+      {
+        "question": "Who has permission to update fulfillment?",
+        "evidence": "Store managers",
+        "rank": 1,
+        "ms": 10.15
+      },
+      {
+        "question": "Does the catalog offer category filters?",
+        "evidence": "category filters",
+        "rank": 1,
+        "ms": 10.19
+      },
+      {
+        "question": "What happens when payment fails?",
+        "evidence": "Failed payments",
+        "rank": 1,
+        "ms": 9.88
+      },
+      {
+        "question": "Do customers need an account to browse?",
+        "evidence": "before signing in",
+        "rank": 1,
+        "ms": 11.65
+      },
+      {
+        "question": "Which checkout options are included?",
+        "evidence": "Cash on delivery",
+        "rank": 1,
+        "ms": 11.66
+      },
+      {
+        "question": "What if inventory runs out?",
+        "evidence": "out-of-stock",
+        "rank": 1,
+        "ms": 11.37
+      },
+      {
+        "question": "What tests are needed for an extra gateway?",
+        "evidence": "retry test",
+        "rank": 1,
+        "ms": 11.49
+      },
+      {
+        "question": "Does the dashboard support forecasts?",
+        "evidence": "sales forecasting",
+        "rank": 1,
+        "ms": 10.16
+      },
+      {
+        "question": "Where do we report defects?",
+        "evidence": "support inbox",
+        "rank": 1,
+        "ms": 10.28
+      },
+      {
+        "question": "Who pays platform usage fees?",
+        "evidence": "Platform usage fees",
+        "rank": 1,
+        "ms": 10.7
+      }
+    ]
+  }
+]
