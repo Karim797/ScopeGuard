@@ -1,16 +1,36 @@
 from config import ROOT, MODEL
 import os
+import hmac
+import qwen
 from threading import RLock
 from time import perf_counter
 from flask import Flask, request, render_template, jsonify
 from werkzeug.exceptions import HTTPException
 from vector_store import Store
-from rag_pipeline import chat, probe, model_label
+from rag_pipeline import chat, probe, model_label, provider_mode
 from retriever import search
 from scope_analyzer import analyze, email
 from conflict_detector import scan
 from evaluation import evaluate
 
+def check_startup():
+    qwen.base_url()
+    host = os.getenv("HOST", "127.0.0.1").strip().lower()
+    # A WSGI server can bind independently of HOST. Treat imported apps as public.
+    public = (
+        __name__ != "__main__"
+        or host not in {"localhost", "127.0.0.1", "::1"}
+        or bool(os.getenv("RAILWAY_ENVIRONMENT_ID") or os.getenv("RAILWAY_PUBLIC_DOMAIN"))
+    )
+    password = os.getenv("SG_PASSWORD", "")
+    if password and not password.strip():
+        raise RuntimeError("SG_PASSWORD cannot be whitespace.")
+    if public and provider_mode() != "local" and not password:
+        raise RuntimeError("Set SG_PASSWORD before serving a model publicly.")
+    return password
+
+
+PASSWORD = check_startup()
 app = Flask(__name__)
 app.config.update(
     MAX_CONTENT_LENGTH=20 * 1024 * 1024, TRUSTED_HOSTS=(os.getenv("SG_TRUSTED_HOSTS", "").split(",") if os.getenv("SG_TRUSTED_HOSTS") else None)
@@ -18,6 +38,20 @@ app.config.update(
 store = Store()
 lock = RLock()
 last = []
+
+
+@app.before_request
+def require_password():
+    if not PASSWORD:
+        return
+    auth = request.authorization
+    if auth and auth.type == "basic" and hmac.compare_digest(
+        (auth.password or "").encode("utf-8"), PASSWORD.encode("utf-8")
+    ):
+        return
+    return "Authentication required", 401, {
+        "WWW-Authenticate": 'Basic realm="ScopeGuard", charset="UTF-8"'
+    }
 
 
 @app.get("/")

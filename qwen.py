@@ -1,7 +1,8 @@
-"""Only the local SSH tunnel is allowed. No public inference port is needed."""
+"""Use a local SSH tunnel or an explicitly configured HTTPS endpoint."""
 
 import os
 import requests
+from urllib.parse import urlsplit
 
 MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
 
@@ -11,6 +12,16 @@ def port():
     if not value.isdigit() or not 1024 <= int(value) <= 65535:
         raise ValueError("Set VLLM_PORT to a valid local port.")
     return int(value)
+
+
+def base_url():
+    url = os.getenv("VLLM_BASE_URL", "")
+    if not url:
+        return f"http://127.0.0.1:{port()}/v1"
+    parsed = urlsplit(url)
+    if not url.startswith("https://") or not parsed.hostname or parsed.username is not None:
+        raise ValueError("VLLM_BASE_URL must start with https:// and contain a host without credentials.")
+    return url.rstrip("/")
 
 
 def complete(system, message, schema):
@@ -40,7 +51,7 @@ def complete(system, message, schema):
         with requests.Session() as session:
             session.trust_env = False
             r = session.post(
-                (os.getenv("VLLM_BASE_URL") or f"http://127.0.0.1:{port()}/v1").rstrip("/") + "/chat/completions",
+                base_url() + "/chat/completions",
                 headers={"Authorization": "Bearer " + key},
                 json=payload,
                 timeout=(5, 150),

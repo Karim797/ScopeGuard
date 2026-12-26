@@ -163,3 +163,37 @@ def test_bad_body(body):
         "/api/chat", json=body, headers={"X-ScopeGuard": "local"}
     )
     assert r.status_code == 400
+
+
+def test_password_protection(monkeypatch):
+    import secrets
+
+    password = secrets.token_urlsafe()
+    monkeypatch.setenv("SG_PASSWORD", password)
+    monkeypatch.setattr(app, "PASSWORD", app.check_startup())
+    client = app.app.test_client()
+    denied = client.get("/")
+    assert denied.status_code == 401
+    assert denied.headers["WWW-Authenticate"].startswith("Basic ")
+    assert client.get("/", auth=("user", "wrong")).status_code == 401
+    assert client.get("/", auth=("user", password)).status_code == 200
+    headers = {"X-ScopeGuard": "local"}
+    assert client.post("/api/status", headers=headers).status_code == 401
+    assert client.post("/api/status", headers=headers, auth=("user", password)).status_code == 200
+
+
+@pytest.mark.parametrize("provider", ["qwen", "gemini"])
+def test_wsgi_requires_password(monkeypatch, provider):
+    monkeypatch.setenv("LLM_PROVIDER", provider)
+    monkeypatch.delenv("SG_PASSWORD", raising=False)
+    monkeypatch.delenv("HOST", raising=False)
+    with pytest.raises(RuntimeError, match="SG_PASSWORD"):
+        app.check_startup()
+
+
+def test_vllm_https(monkeypatch):
+    monkeypatch.setenv("VLLM_BASE_URL", "http://example.org/v1")
+    with pytest.raises(ValueError, match="https://"):
+        app.check_startup()
+    monkeypatch.setenv("VLLM_BASE_URL", "https://example.org/v1/")
+    assert app.qwen.base_url() == "https://example.org/v1"
