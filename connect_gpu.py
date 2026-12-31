@@ -45,7 +45,6 @@ def main():
         args.extend(["-i", str(Path(identity).expanduser())])
     args.extend(["root@" + host, "bash -s"])
     script = (ROOT / "scripts" / "serve_qwen.sh").read_text(encoding="utf8")
-    # Send the fresh service token over SSH stdin, never as a command-line argument.
     prefix = f"export VLLM_API_KEY={key}\nexport SG_MODEL={MODEL_ID}\n"
     print(
         "Keep this terminal open. Wait for application startup, then restart ScopeGuard.",

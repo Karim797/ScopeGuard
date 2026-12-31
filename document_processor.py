@@ -9,7 +9,6 @@ def digest(data):
 
 
 def extract(data, name, encoder):
-    # Split each page separately so citations always refer to a real page.
     def length(text):
         return len(encoder.tokenizer.encode(text, add_special_tokens=False))
 
@@ -35,7 +34,6 @@ def extract(data, name, encoder):
             if len(text) < 12:
                 skipped.append(i)
                 continue
-            # Overlap keeps some context across chunk boundaries.
             for j, part in enumerate(splitter.split_text(text)):
                 rows.append(
                     (

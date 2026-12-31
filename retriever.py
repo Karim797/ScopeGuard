@@ -7,7 +7,6 @@ def tokens(text):
 
 
 def fuse(lists, k=K):
-    # Rank fusion avoids mixing unrelated cosine and BM25 score scales.
     scores = {}
     for ranking in lists:
         for rank, uid in enumerate(dict.fromkeys(ranking), 1):
@@ -23,10 +22,8 @@ def search(store, q, mode="hybrid", top=TOP):
     depth = min(DEPTH, len(store.rows))
     semantic = keyword = []
     if mode != "keyword":
-        # Dense vectors can find paraphrases but may miss exact numbers.
         semantic = store.semantic(q, depth)
     if mode != "semantic":
-        # BM25 rewards exact, distinctive terms, but can miss synonyms.
         terms = tokens(q)
         scores = store.bm.get_scores(terms)
         keyword = [
@@ -34,7 +31,6 @@ def search(store, q, mode="hybrid", top=TOP):
             for uid, s in sorted(zip(store.rows, scores), key=lambda x: -x[1])
             if s > 0
         ][:depth]
-        # Tiny corpora can have nonpositive IDF for every matching word.
         if not keyword:
             keyword = [
                 uid

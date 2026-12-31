@@ -16,7 +16,6 @@ from evaluation import evaluate
 def check_startup():
     qwen.base_url()
     host = os.getenv("HOST", "127.0.0.1").strip().lower()
-    # A WSGI server can bind independently of HOST. Treat imported apps as public.
     public = (
         __name__ != "__main__"
         or host not in {"localhost", "127.0.0.1", "::1"}

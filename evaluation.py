@@ -3,7 +3,6 @@ from retriever import search
 from config import ROOT
 from document_processor import digest
 
-# Each label identifies a specific clause, not just the correct filename.
 CASES = [
     ("What is the total project cost?", "50,000 EGP"),
     ("When is the final installment payable?", "30% at handover"),

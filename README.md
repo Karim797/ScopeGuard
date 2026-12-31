@@ -1,9 +1,23 @@
-# ScopeGuard AI · GPU edition
-**Which client requests are already covered by our agreement?**
+# ScopeGuard AI
 
-ScopeGuard retrieves clauses from a set of English project PDFs, checks change requests one at a time, compares competing terms and drafts a reply. This is a local, single-user CGAIP graduation project. Read START_HERE_AR.md first for a guided walkthrough in Egyptian Arabic.
+A client asks for a second payment gateway. Is it included, and what will it cost?
 
-![Local application with NovaMart demo indexed](preview.png)
+ScopeGuard searches the project agreement, technical requirements and pricing sheets for the clauses that answer each part of the question. The reviewer can check the source pages before approving changes or sending a draft reply.
+
+[Windows setup in Egyptian Arabic](START_HERE_AR.md) · [How the code works](PROJECT_EXPLAINED.md) · [Retrieval results](retrieval_results.json)
+
+![ScopeGuard with the NovaMart documents indexed](preview.png)
+
+## Try the NovaMart demo
+
+Load the four [sample PDFs](sample_documents) and select **Hybrid search**. Local mode shows the matching passages. Connect Qwen or Gemini for generated responses and cross-document analysis.
+
+| View | What to try | What to verify |
+| --- | --- | --- |
+| AI assistant | How much does a second payment gateway cost? | The first gateway is included. Each additional gateway costs 3,000 EGP. Check page 2 of both the technical requirements and the pricing sheet. |
+| Scope analyzer | Request category filters and a native mobile app in one message. | The catalog includes category filters. The contract excludes native app development. |
+| Conflict detector | Compare the proposal with the contract. | The proposal specifies 30 working days for delivery. The contract specifies 45. A reviewer must resolve the discrepancy. |
+| Evaluation | Run Compare retrieval. | Compare the ranks of supporting passages across 22 questions. Classification accuracy is a separate test. |
 
 ## Windows quick start
 

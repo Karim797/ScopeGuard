@@ -78,7 +78,6 @@ def model_label():
 
 
 def generate(task, data, schema):
-    # Shared prompts and schemas keep downstream decisions provider-independent.
     if provider_mode() == "local":
         raise ValueError(
             "Local search mode. Configure Qwen or Gemini in .env and restart."
@@ -134,7 +133,6 @@ def retrieve(store, q, mode):
 
 def chat(store, q, mode, history):
     history = [str(h)[:500] for h in history[-4:]]
-    # A short follow-up ("and the price?") borrows the previous question for retrieval.
     query = q
     if len(history) >= 2 and len(q.split()) <= 8:
         query = q + " " + history[-2][:150]

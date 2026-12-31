@@ -14,7 +14,6 @@ def encoder():
 
 
 def embed(texts):
-    # One normalized vector per passage. Cosine similarity measures direction.
     return (
         encoder()
         .encode(texts, normalize_embeddings=True, show_progress_bar=False)
